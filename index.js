@@ -27,7 +27,16 @@ try{
     await client.connect();
 
    const freelanceCollection =client.db('freelanceDb').collection('freelancer');
-
+  //  all task get
+app.get('/freelancer',async(req,res)=>{
+  const result =await freelanceCollection.find().toArray();
+  res.send(result);
+})
+// only 6 task get
+app.get('/task',async(req,res)=>{
+  const result =await freelanceCollection.find().sort({deadline:1}).limit(6).toArray();
+  res.send(result)
+})
 app.post('/freelancer',async(req,res)=>{
   const freelaceTask =req.body;
   const result =await freelanceCollection.insertOne(freelaceTask)
