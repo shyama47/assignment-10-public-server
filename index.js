@@ -26,9 +26,13 @@ try{
  // Connect the client to the server	(optional starting in v4.7)
     await client.connect();
 
+   const freelanceCollection =client.db('freelanceDb').collection('freelancer');
 
-
-
+app.post('/freelancer',async(req,res)=>{
+  const freelaceTask =req.body;
+  const result =await freelanceCollection.insertOne(freelaceTask)
+  res.send(result);
+})
 
 
 
