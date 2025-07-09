@@ -37,13 +37,13 @@ app.get('/task',async(req,res)=>{
   const result =await freelanceCollection.find().sort({deadline:1}).limit(6).toArray();
   res.send(result)
 })
-// 
-// app.get('/freelancer/:id',async(req,res)=>{
-//   const id = req.params.id;
-//   const query ={_id:new ObjectId(id)};
-//   const result =await freelanceCollection.findOne(query)
-//   res.send(result);
-// })
+// user specific tasks
+app.get('/freelancer/:id',async(req,res)=>{
+  const id = req.params.id;
+  const query ={_id:new ObjectId(id)};
+  const result =await freelanceCollection.findOne(query)
+  res.send(result);
+})
 app.post('/freelancer',async(req,res)=>{
   const freelaceTask =req.body;
   const result =await freelanceCollection.insertOne(freelaceTask)
