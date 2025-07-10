@@ -58,8 +58,24 @@ app.post('/freelancer',async(req,res)=>{
   const result =await freelanceCollection.insertOne(freelaceTask)
   res.send(result);
 })
-
-
+// update
+app.put('/freelancer/update/:id',async(req,res)=>{
+  const id =req.params.id;
+  const filter ={_id:new ObjectId(id)};
+  const updateTask =req.body;
+  const updateDoc ={
+    $set:updateTask
+  }
+  const result =await freelanceCollection.updateOne(filter,updateDoc)
+  res.send(result);
+})
+// delete
+app.delete('/freelancer/delete/:id',async(req,res)=>{
+  const id =req.params.id;
+  const query ={_id:new ObjectId(id)};
+  const result =await freelanceCollection.deleteOne(query);
+  res.send(result);
+})
 
 
 
