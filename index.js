@@ -37,8 +37,17 @@ app.get('/task',async(req,res)=>{
   const result =await freelanceCollection.find().sort({deadline:1}).limit(6).toArray();
   res.send(result)
 })
+// only login user get
+app.get('/freelancer/:email',async(req,res)=>{
+  const email =req.params.email;
+  console.log(email)
+  const query ={email:email};
+  const result =await freelanceCollection.find(query).toArray();
+  console.log(result);
+  res.send(result);
+})
 // user specific tasks
-app.get('/freelancer/:id',async(req,res)=>{
+app.get('/freelancer/single/:id',async(req,res)=>{
   const id = req.params.id;
   const query ={_id:new ObjectId(id)};
   const result =await freelanceCollection.findOne(query)
