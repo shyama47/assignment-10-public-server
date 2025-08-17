@@ -69,6 +69,16 @@ app.put('/freelancer/update/:id',async(req,res)=>{
   const result =await freelanceCollection.updateOne(filter,updateDoc)
   res.send(result);
 })
+// bid
+app.patch('/freelancer/bid/:id',async(req,res)=>{
+  const id =req.params.id;
+  const query ={_id:new ObjectId(id)}
+  const updateDoc ={
+    $inc:{bidsCount:1}
+  }
+  const result =await freelanceCollection.updateOne(query,updateDoc)
+res.send(result)
+})
 // delete
 app.delete('/freelancer/delete/:id',async(req,res)=>{
   const id =req.params.id;
@@ -76,28 +86,16 @@ app.delete('/freelancer/delete/:id',async(req,res)=>{
   const result =await freelanceCollection.deleteOne(query);
   res.send(result);
 })
-
-
-
-    
+ 
     // Send a ping to confirm a successful connection
     // await client.db("admin").command({ ping: 1 });
-    // console.log("Pinged your deployment. You successfully connected to MongoDB!");
+    console.log("Pinged your deployment. You successfully connected to MongoDB!");
 }
 finally{
 
 }
 }
 run().catch(console.dir);
-
-
-
-
-
-
-
-
-
 
 app.get('/',(req,res)=>{
     res.send('Freelance marketplace server is runing')
